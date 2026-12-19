@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Warm storybook palette — every foreground/background pair meets WCAG 2.2 AA (>= 4.5:1) */
+  --color-paper: #fffdf7;
+  --color-parchment: #f6f0e0;
+  --color-surface: #ffffff;
+  --color-line: #cbd5e1;
+  --color-line-strong: #94a3b8;
+
+  --color-ink: #1e293b;
+  --color-ink-muted: #475569;
+
+  --color-sky-brand: #0369a1;
+  --color-sky-brand-dark: #075985;
+  --color-sky-soft: #e0f2fe;
+  --color-sky-ink: #0c4a6e;
+
+  --color-amber-brand: #f59e0b;
+  --color-amber-brand-dark: #d97706;
+  --color-amber-soft: #fef3c7;
+  --color-amber-ink: #92400e;
+
+  --color-leaf-brand: #15803d;
+  --color-leaf-brand-dark: #166534;
+  --color-leaf-soft: #dcfce7;
+  --color-leaf-ink: #14532d;
+
+  --color-coral-brand: #b91c1c;
+  --color-coral-brand-dark: #991b1b;
+  --color-coral-soft: #fee2e2;
+  --color-coral-ink: #7f1d1d;
+
+  --font-sans:
+    'Nunito', 'Quicksand', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+
+  /* High-visibility focus indicator compliant with WCAG 2.2 Focus Appearance */
+  :focus-visible {
+    outline: 3px solid var(--color-sky-brand);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  dialog::backdrop {
+    background-color: rgb(30 41 59 / 0.55);
+  }
+}
+
+/* Native <progress> styling avoids inline style attributes under strict style-src 'self' CSP */
+progress.storybook-progress {
+  appearance: none;
+  border: 2px solid var(--color-line-strong);
+  border-radius: 9999px;
+  overflow: hidden;
+  background-color: var(--color-parchment);
+}
+
+progress.storybook-progress::-webkit-progress-bar {
+  background-color: var(--color-parchment);
+  border-radius: 9999px;
+}
+
+progress.storybook-progress::-webkit-progress-value {
+  background-color: var(--color-leaf-brand);
+  border-radius: 9999px;
+  transition: width 240ms ease-out;
+}
+
+progress.storybook-progress::-moz-progress-bar {
+  background-color: var(--color-leaf-brand);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

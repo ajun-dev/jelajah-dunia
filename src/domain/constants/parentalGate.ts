@@ -1,0 +1,6 @@
+export const PARENTAL_GATE_LIMITS = {
+  MIN_LEFT_FACTOR: 4,
+  MAX_LEFT_FACTOR: 9,
+  MIN_RIGHT_FACTOR: 3,
+  MAX_RIGHT_FACTOR: 9,
+} as const;
